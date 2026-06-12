@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, user-scalable=no">
+<title>モノガタリ — 万物に、魂を。</title>
+<meta name="description" content="カメラで写したモノに魂が宿って喋り出す。付喪神コレクションアプリ。">
+<meta name="theme-color" content="#0E1420">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@500;600;800&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="stars" aria-hidden="true"></div>
+
+<!-- ホーム -->
+<main id="screen-home" class="screen active">
+  <header class="home-head">
+    <p class="home-sub">— 万物に、魂を —</p>
+    <h1 class="home-title">モノガタリ</h1>
+    <p class="home-tagline">百年を待たずして、いま目の前のモノに<br>付喪神を呼び覚ます。</p>
+  </header>
+
+  <div class="summon-wrap">
+    <button id="btn-summon" class="summon-btn" aria-label="カメラで魂を呼び覚ます">
+      <span class="summon-ring"></span>
+      <span class="summon-ring r2"></span>
+      <span class="summon-core">
+        <svg viewBox="0 0 24 24" width="34" height="34" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
+        <em>魂を呼び覚ます</em>
+      </span>
+    </button>
+    <button id="btn-gallery" class="ghost-btn">写真から選ぶ</button>
+  </div>
+
+  <section class="recent" id="recent-section" hidden>
+    <h2 class="sec-title">最近目覚めた魂</h2>
+    <div class="recent-row" id="recent-row"></div>
+  </section>
+
+  <nav class="home-nav">
+    <button id="btn-zukan" class="nav-btn">
+      <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+      魂図鑑
+    </button>
+    <button id="btn-settings" class="nav-btn">
+      <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+      設定
+    </button>
+  </nav>
+
+  <input type="file" id="file-camera" accept="image/*" capture="environment" hidden>
+  <input type="file" id="file-gallery" accept="image/*" hidden>
+</main>
+
+<!-- 覚醒演出 -->
+<div id="awaken-overlay" class="awaken-overlay" hidden>
+  <div class="awaken-stage">
+    <div class="awaken-aura"></div>
+    <img id="awaken-img" class="awaken-img" alt="">
+    <div class="awaken-particles" aria-hidden="true">
+      <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+    </div>
+  </div>
+  <p id="awaken-text" class="awaken-text">魂の気配を探しています…</p>
+</div>
+
+<!-- 会話 -->
+<section id="screen-chat" class="screen">
+  <header class="chat-head">
+    <button id="chat-back" class="icon-btn" aria-label="戻る">
+      <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M15 18l-6-6 6-6"/></svg>
+    </button>
+    <img id="chat-avatar" class="chat-avatar" alt="">
+    <div class="chat-id">
+      <strong id="chat-name"></strong>
+      <span id="chat-kind"></span>
+    </div>
+    <button id="tts-toggle" class="icon-btn" aria-label="読み上げ切り替え">
+      <svg id="tts-on-ico" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M19 5a9 9 0 0 1 0 14"/></svg>
+      <svg id="tts-off-ico" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" hidden><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/></svg>
+    </button>
+  </header>
+
+  <div id="chat-log" class="chat-log"></div>
+
+  <footer class="chat-input-bar">
+    <button id="mic-btn" class="icon-btn" aria-label="音声入力" hidden>
+      <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="23"/></svg>
+    </button>
+    <input id="chat-input" type="text" placeholder="話しかける…" autocomplete="off">
+    <button id="send-btn" class="send-btn" aria-label="送信">
+      <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+    </button>
+  </footer>
+</section>
+
+<!-- 魂図鑑 -->
+<section id="screen-zukan" class="screen">
+  <header class="page-head">
+    <button id="zukan-back" class="icon-btn" aria-label="戻る">
+      <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M15 18l-6-6 6-6"/></svg>
+    </button>
+    <h2>魂図鑑</h2>
+    <span id="zukan-count" class="zukan-count"></span>
+  </header>
+  <div id="zukan-grid" class="zukan-grid"></div>
+  <p id="zukan-empty" class="empty-note" hidden>まだ誰も目覚めていません。<br>身の回りのモノにカメラを向けてみましょう。</p>
+</section>
+
+<!-- 設定 -->
+<section id="screen-settings" class="screen">
+  <header class="page-head">
+    <button id="settings-back" class="icon-btn" aria-label="戻る">
+      <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M15 18l-6-6 6-6"/></svg>
+    </button>
+    <h2>設定</h2>
+  </header>
+  <div class="settings-body">
+    <label class="field">
+      <span>Claude APIキー</span>
+      <input id="set-apikey" type="password" placeholder="sk-ant-api03-..." autocomplete="off">
+      <small>キーはこの端末の中にだけ保存されます。<a href="https://console.anthropic.com/settings/keys" target="_blank" rel="noopener">取得はこちら</a></small>
+    </label>
+    <label class="field">
+      <span>モデル</span>
+      <select id="set-model">
+        <option value="claude-fable-5">Fable 5（最高性能・推奨）</option>
+        <option value="claude-opus-4-8">Opus 4.8（高性能・半額）</option>
+        <option value="claude-sonnet-4-6">Sonnet 4.6（軽量・最安）</option>
+      </select>
+    </label>
+    <label class="field row">
+      <span>魂の声を読み上げる</span>
+      <input id="set-tts" type="checkbox">
+    </label>
+    <button id="btn-save-settings" class="primary-btn">保存する</button>
+    <button id="btn-wipe" class="danger-btn">すべてのデータを削除</button>
+    <p class="version-note">モノガタリ v1.0 — powered by Claude</p>
+  </div>
+</section>
+
+<div id="toast" class="toast" hidden></div>
+
+<script src="app.js"></script>
+</body>
+</html>

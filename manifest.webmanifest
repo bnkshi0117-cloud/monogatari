@@ -1,0 +1,17 @@
+{
+  "name": "モノガタリ — 万物に、魂を。",
+  "short_name": "モノガタリ",
+  "description": "カメラで写したモノに魂が宿って喋り出す、付喪神コレクションアプリ",
+  "lang": "ja",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0E1420",
+  "theme_color": "#0E1420",
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "icons/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

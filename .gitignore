@@ -1,0 +1,3 @@
+node_modules/
+tools/devkey.txt
+package-lock.json
